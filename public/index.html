@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NVC eKey Holder Onboarding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow glow-a"></div>
+    <div class="bg-glow glow-b"></div>
+    <main class="app">
+      <header class="hero card">
+        <img class="brand-square" src="https://nvcfp.org/wp-content/uploads/2025/02/New-Vision-Logo-0113-Rainbow-Square-Border.png" alt="New Vision Community rainbow square logo" />
+        <img class="brand-title" src="https://nvcfp.org/wp-content/uploads/2025/02/New-Vision-title-0114-Txt-wave2-blk-rainbow-logo-copy-1024x577.png" alt="New Vision Community title logo" />
+        <h1>eKey Holder Onboarding Portal</h1>
+        <p class="subtitle">Welcome! This short onboarding helps you understand key-holder responsibilities, acknowledge policy, and complete your agreement.</p>
+      </header>
+
+      <nav class="stepper" aria-label="Onboarding progress">
+        <button class="step active" data-step="0" type="button"><span>1</span>Welcome</button>
+        <button class="step" data-step="1" type="button"><span>2</span>Policies</button>
+        <button class="step" data-step="2" type="button"><span>3</span>Agreement</button>
+        <button class="step" data-step="3" type="button"><span>4</span>Confirmation</button>
+      </nav>
+
+      <section class="panel" id="step-0">
+        <h2>Step 1: Welcome</h2>
+        <div class="welcome-grid">
+          <article class="card icon-card"><div class="icon">🔐</div><h3>Secure Access</h3><p>Use your credential only for approved entry and never share it.</p></article>
+          <article class="card icon-card"><div class="icon">🤝</div><h3>Trusted Responsibility</h3><p>Your key-holder status is an active agreement to follow NVC policies every day.</p></article>
+          <article class="card icon-card"><div class="icon">🌈</div><h3>Community Care</h3><p>Respect for safety, dignity, and inclusion keeps NVC welcoming for all.</p></article>
+        </div>
+        <button class="primary" id="to-policies" type="button">Continue to Policies</button>
+      </section>
+
+      <section class="panel hidden" id="step-1">
+        <h2>Step 2: Policies (all 9 required)</h2>
+        <p class="subtitle">Open each policy card, review details, and acknowledge individually.</p>
+        <div id="policy-list" class="accordion"></div>
+        <p id="policy-progress" class="status-text"></p>
+        <button class="primary" id="to-form" type="button">Continue to Agreement Form</button>
+      </section>
+
+      <section class="panel hidden" id="step-2">
+        <h2>Step 3: Agreement Form</h2>
+        <form id="agreement-form" novalidate>
+          <div class="grid">
+            <label>Key Holder Full Name<input name="holderName" required /></label>
+            <label>Key Holder Email<input type="email" name="holderEmail" required /></label>
+            <label>Key Holder Phone<input name="holderPhone" required /></label>
+            <label>Partner / Program Name<input name="partnerName" required /></label>
+            <label>eKey / Credential ID<input name="keyNumber" required /></label>
+            <label>Access Level<input name="accessLevel" required /></label>
+            <label>Issue Date<input type="date" name="issuedDate" required /></label>
+          </div>
+
+          <div class="grid signatures">
+            <fieldset class="card">
+              <legend>Key Holder Acknowledgement</legend>
+              <label>Signature Mode
+                <select name="holderSignatureType" data-signature-type="holder" required>
+                  <option value="typed">Typed</option>
+                  <option value="drawn">Drawn</option>
+                  <option value="image-uploaded">Image Upload</option>
+                </select>
+              </label>
+              <div class="signature-mode" data-signature-panel="holder"></div>
+            </fieldset>
+
+            <fieldset class="card">
+              <legend>NVC Representative Acknowledgement</legend>
+              <label>Signature Mode
+                <select name="repSignatureType" data-signature-type="rep" required>
+                  <option value="typed">Typed</option>
+                  <option value="drawn">Drawn</option>
+                  <option value="image-uploaded">Image Upload</option>
+                </select>
+              </label>
+              <div class="signature-mode" data-signature-panel="rep"></div>
+            </fieldset>
+          </div>
+
+          <label class="checkbox-row"><input type="checkbox" id="final-confirm" required /> I confirm all details are accurate and all 9 policies were acknowledged.</label>
+          <button class="primary" type="submit">Submit Agreement</button>
+          <p id="form-status" class="status-text" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel hidden" id="step-3">
+        <h2>Step 4: Confirmation</h2>
+        <p class="subtitle">Your onboarding agreement has been recorded.</p>
+        <div id="summary" class="card"></div>
+        <p class="status-text">Confirmation email is sent to the key-holder email with BCC to hello@nvcfpt.org.</p>
+      </section>
+    </main>
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
